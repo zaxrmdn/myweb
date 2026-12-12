@@ -3,107 +3,86 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>zakaria — infra & ops</title>
+  <title>DOC-01 // Zakaria — SysAdmin, DevOps & Cloud</title>
   <link rel="stylesheet" href="css/style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-  <header class="bar mono">
-    <div class="bar-left">
-      <span class="host">zakaria@edge-01</span>
-      <span class="sep">|</span>
-      <span id="sys-status">role: sysadmin · devops · cloud</span>
-    </div>
-    <div class="bar-right">
-      <button id="toggle-view-btn" type="button" class="plain-btn">[ plain-text / cv ]</button>
-    </div>
-  </header>
+  <main class="sheet">
+    <!-- Document Metadata Header -->
+    <header class="doc-meta mono">
+      <span>DOC-REF: ZKR-OPS-2026</span>
+      <span>CLASSIFICATION: PUBLIC PROFILE</span>
+      <span>LOC: JAKARTA, ID</span>
+    </header>
 
-  <main class="grid" id="console-workspace">
-    <!-- Left Pane: Shell -->
-    <section class="pane" aria-label="Terminal">
-      <div class="pane-bar mono">
-        <span>0: bash</span>
-        <span class="muted">Tab: autocomplete · ↑↓: history</span>
+    <!-- Section 01: Identity & Portrait -->
+    <section class="section hero-grid">
+      <div class="hero-text">
+        <div class="sec-label mono">SEC 01 — OVERVIEW</div>
+        <h1>Zakaria</h1>
+        <p class="subtitle">System Administrator, DevOps &amp; Cloud Engineer</p>
+        <p class="lead" id="profile-summary"></p>
+
+        <div class="contact-strip mono" id="contact-links"></div>
       </div>
 
-      <div class="term-log mono" id="terminal-output">
-        <div class="row muted">Linux edge-01 6.8.0-45-generic #45-Ubuntu SMP x86_64</div>
-        <div class="row">Type <span class="hi">help</span> or run <span class="hi">whoami</span>, <span class="hi">photo</span>, <span class="hi">exp</span>, <span class="hi">stack</span></div>
-        <div class="row">&nbsp;</div>
-      </div>
-
-      <div class="cmd-strip mono" id="quick-commands">
-        <button type="button" class="cmd-btn" data-cmd="help">help</button>
-        <button type="button" class="cmd-btn" data-cmd="whoami">whoami</button>
-        <button type="button" class="cmd-btn" data-cmd="photo">photo</button>
-        <button type="button" class="cmd-btn" data-cmd="exp">exp</button>
-        <button type="button" class="cmd-btn" data-cmd="stack">stack</button>
-        <button type="button" class="cmd-btn" data-cmd="contact">contact</button>
-      </div>
-
-      <form class="input-line mono" id="terminal-form">
-        <label for="terminal-input" class="ps1">zakaria@edge-01:~$</label>
-        <input type="text" id="terminal-input" autocomplete="off" spellcheck="false" autofocus />
-      </form>
+      <figure class="photo-frame">
+        <div class="photo-box">
+          <img id="active-photo" src="assets/avatar.jpg" alt="Profile Photo"
+               onerror="this.style.display='none'; document.getElementById('photo-fallback').style.display='flex';" />
+          <div id="photo-fallback" class="photo-fallback mono">
+            [ FIG. 01 — PLACEHOLDER ]<br/>Taruh foto di assets/avatar.jpg
+          </div>
+        </div>
+        <figcaption class="mono">
+          <span id="photo-caption">Fig 1.1 — Zakaria (Infrastructure Operations)</span>
+          <div class="photo-tabs" id="photo-tabs"></div>
+        </figcaption>
+      </figure>
     </section>
 
-    <!-- Right Pane: Profile & Photo Inspector -->
-    <section class="pane" aria-label="Profile Inspector">
-      <div class="pane-bar mono">
-        <span>1: profile-inspector</span>
-        <span id="pipeline-timer" class="muted">view: profile</span>
-      </div>
+    <hr class="rule" />
 
-      <div class="inspector">
-        <div class="inspector-head">
-          <div id="pipeline-title" class="mono title-sm">PROFILE — zakaria</div>
-          <p id="pipeline-desc" class="muted sm">Ringkasan profil, foto, riwayat kerja, dan stack teknis.</p>
-        </div>
+    <!-- Section 02: Operational Experience -->
+    <section class="section">
+      <div class="sec-label mono">SEC 02 — OPERATIONAL LOG &amp; EXPERIENCE</div>
+      <div id="experience-list" class="exp-list"></div>
+    </section>
 
-        <div class="stages mono" id="pipeline-track">
-          <div class="stage" data-step="0">
-            <span class="st-code">[01]</span>
-            <span class="st-name">profile</span>
-            <span class="st-state muted">STANDBY</span>
-          </div>
-          <span class="arrow">→</span>
-          <div class="stage" data-step="1">
-            <span class="st-code">[02]</span>
-            <span class="st-name">photo</span>
-            <span class="st-state muted">STANDBY</span>
-          </div>
-          <span class="arrow">→</span>
-          <div class="stage" data-step="2">
-            <span class="st-code">[03]</span>
-            <span class="st-name">experience</span>
-            <span class="st-state muted">STANDBY</span>
-          </div>
-          <span class="arrow">→</span>
-          <div class="stage" data-step="3">
-            <span class="st-code">[04]</span>
-            <span class="st-name">stack</span>
-            <span class="st-state muted">STANDBY</span>
-          </div>
-        </div>
+    <hr class="rule" />
 
-        <div class="output-box">
-          <div class="output-bar mono">INSPECTOR OUTPUT</div>
-          <div id="telemetry-content" class="output-body"></div>
-        </div>
+    <!-- Section 03: Technical Inventory -->
+    <section class="section">
+      <div class="sec-label mono">SEC 03 — SYSTEM &amp; TOOLING INVENTORY</div>
+      <table class="spec-table">
+        <tbody id="stack-table"></tbody>
+      </table>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- Section 04: Interactive Query Footnote (Optional CLI) -->
+    <section class="section">
+      <div class="sec-label mono">SEC 04 — QUICK QUERY SHELL (OPTIONAL)</div>
+      <p class="muted sm">Ketik <code>help</code>, <code>whoami</code>, <code>photo</code>, <code>exp</code>, atau <code>contact</code> untuk menelusuri ringkasan lewat perintah.</p>
+      
+      <div class="mini-shell mono">
+        <div id="shell-out" class="shell-out"></div>
+        <form id="shell-form" class="shell-row">
+          <span class="prompt">guest@dossier:~$</span>
+          <input type="text" id="shell-in" autocomplete="off" spellcheck="false" placeholder="ketik perintah lalu tekan Enter..." />
+        </form>
       </div>
     </section>
+
+    <footer class="doc-footer mono">
+      <span>END OF RECORD — zakariar.com</span>
+      <span>STATIC BUILD · GITHUB PAGES</span>
+    </footer>
   </main>
 
-  <section class="plain-view hidden" id="standard-view">
-    <div class="plain-inner">
-      <h1 class="mono">Zakaria — SysAdmin / DevOps / Cloud</h1>
-      <p class="muted">Linux systems, automation, CI/CD, container orchestration, and cloud operations.</p>
-      <div id="standard-content-target"></div>
-    </div>
-  </section>
-
-  <script type="module" src="js/terminal.js"></script>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
