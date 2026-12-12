@@ -3,21 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DOC-01 // Zakaria — SysAdmin, DevOps & Cloud</title>
+  <title>DOC-01 // Zakaria — SysAdmin, DevOps &amp; Cloud</title>
   <link rel="stylesheet" href="css/style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
   <main class="sheet">
-    <!-- Document Metadata Header -->
     <header class="doc-meta mono">
       <span>DOC-REF: ZKR-OPS-2026</span>
       <span>CLASSIFICATION: PUBLIC PROFILE</span>
       <span>LOC: JAKARTA, ID</span>
     </header>
 
-    <!-- Section 01: Identity & Portrait -->
+    <!-- Section 01: Identity & Single Profile Photo -->
     <section class="section hero-grid">
       <div class="hero-text">
         <div class="sec-label mono">SEC 01 — OVERVIEW</div>
@@ -25,27 +24,24 @@
         <p class="subtitle">System Administrator, DevOps &amp; Cloud Engineer</p>
         <p class="lead" id="profile-summary"></p>
 
-        <div class="contact-strip mono" id="contact-links"></div>
+        <div class="social-row mono" id="social-links"></div>
       </div>
 
       <figure class="photo-frame">
         <div class="photo-box">
-          <img id="active-photo" src="assets/avatar.jpg" alt="Profile Photo"
+          <img id="profile-photo" src="assets/avatar.jpg" alt="Foto profil Zakaria"
                onerror="this.style.display='none'; document.getElementById('photo-fallback').style.display='flex';" />
           <div id="photo-fallback" class="photo-fallback mono">
-            [ FIG. 01 — PLACEHOLDER ]<br/>Taruh foto di assets/avatar.jpg
+            [ PROFILE PHOTO ]<br/>assets/avatar.jpg
           </div>
         </div>
-        <figcaption class="mono">
-          <span id="photo-caption">Fig 1.1 — Zakaria (Infrastructure Operations)</span>
-          <div class="photo-tabs" id="photo-tabs"></div>
-        </figcaption>
+        <figcaption class="mono" id="photo-caption">Fig 1.1 — Zakaria</figcaption>
       </figure>
     </section>
 
     <hr class="rule" />
 
-    <!-- Section 02: Operational Experience -->
+    <!-- Section 02: Experience -->
     <section class="section">
       <div class="sec-label mono">SEC 02 — OPERATIONAL LOG &amp; EXPERIENCE</div>
       <div id="experience-list" class="exp-list"></div>
@@ -53,7 +49,7 @@
 
     <hr class="rule" />
 
-    <!-- Section 03: Technical Inventory -->
+    <!-- Section 03: Stack -->
     <section class="section">
       <div class="sec-label mono">SEC 03 — SYSTEM &amp; TOOLING INVENTORY</div>
       <table class="spec-table">
@@ -63,11 +59,20 @@
 
     <hr class="rule" />
 
-    <!-- Section 04: Interactive Query Footnote (Optional CLI) -->
+    <!-- Section 04: Blog / Technical Notes -->
     <section class="section">
-      <div class="sec-label mono">SEC 04 — QUICK QUERY SHELL (OPTIONAL)</div>
-      <p class="muted sm">Ketik <code>help</code>, <code>whoami</code>, <code>photo</code>, <code>exp</code>, atau <code>contact</code> untuk menelusuri ringkasan lewat perintah.</p>
-      
+      <div class="sec-label mono">SEC 04 — BLOG &amp; FIELD NOTES</div>
+      <div id="blog-list" class="blog-list"></div>
+      <article id="blog-reader" class="blog-reader hidden"></article>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- Section 05: Optional Query Shell -->
+    <section class="section">
+      <div class="sec-label mono">SEC 05 — QUICK QUERY SHELL (OPTIONAL)</div>
+      <p class="muted sm">Perintah: <code>help</code>, <code>whoami</code>, <code>exp</code>, <code>stack</code>, <code>blog</code>, <code>clear</code>.</p>
+
       <div class="mini-shell mono">
         <div id="shell-out" class="shell-out"></div>
         <form id="shell-form" class="shell-row">

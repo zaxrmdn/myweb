@@ -1,45 +1,28 @@
 import { PROFILE } from './data.js';
 
-// Render Ringkasan & Kontak
+const ICONS = {
+  email: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 7l9 6 9-6"/></svg>`,
+  github: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.1-1.5 6.1-6.6a5.1 5.1 0 0 0-1.4-3.6 4.7 4.7 0 0 0-.1-3.5s-1.1-.4-3.7 1.4a12.8 12.8 0 0 0-6.8 0C5.8 3.5 4.7 3.9 4.7 3.9a4.7 4.7 0 0 0-.1 3.5A5.1 5.1 0 0 0 3.2 11c0 5.1 3.1 6.3 6.1 6.6a3.4 3.4 0 0 0-.9 2.6V22"/></svg>`,
+  linkedin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M8 11v5M8 8v.01M12 16v-3a2 2 0 0 1 4 0v3"/></svg>`,
+  x: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>`
+};
+
+// Profil & Foto Tunggal
 document.getElementById('profile-summary').textContent = PROFILE.summary;
+document.getElementById('profile-photo').src = PROFILE.photo.src;
+document.getElementById('photo-caption').textContent = PROFILE.photo.caption;
 
-const contactEl = document.getElementById('contact-links');
-contactEl.innerHTML = `
-  <a href="mailto:${PROFILE.contact.email}">${PROFILE.contact.email}</a>
-  <a href="${PROFILE.contact.github}" target="_blank" rel="noreferrer">github</a>
-  <a href="${PROFILE.contact.linkedin}" target="_blank" rel="noreferrer">linkedin</a>
-`;
+// Sosmed dengan Ikon
+const socialEl = document.getElementById('social-links');
+socialEl.innerHTML = PROFILE.socials
+  .map((s) => {
+    const attrs = s.external ? 'target="_blank" rel="noreferrer"' : '';
+    return `<a class="social-link" href="${s.href}" ${attrs}>${ICONS[s.id] || ''}<span>${s.label}</span></a>`;
+  })
+  .join('');
 
-// Render Photo Switcher
-const imgEl = document.getElementById('active-photo');
-const fallbackEl = document.getElementById('photo-fallback');
-const captionEl = document.getElementById('photo-caption');
-const tabsEl = document.getElementById('photo-tabs');
-
-function selectPhoto(index) {
-  const item = PROFILE.photos[index];
-  imgEl.style.display = 'block';
-  fallbackEl.style.display = 'none';
-  imgEl.src = item.src;
-  captionEl.textContent = item.caption;
-
-  tabsEl.querySelectorAll('.tab-btn').forEach((btn, i) => {
-    btn.classList.toggle('active', i === index);
-  });
-}
-
-PROFILE.photos.forEach((p, idx) => {
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = `tab-btn ${idx === 0 ? 'active' : ''}`;
-  btn.textContent = p.label;
-  btn.addEventListener('click', () => selectPhoto(idx));
-  tabsEl.appendChild(btn);
-});
-
-// Render Pengalaman
-const expEl = document.getElementById('experience-list');
-expEl.innerHTML = PROFILE.experience
+// Pengalaman
+document.getElementById('experience-list').innerHTML = PROFILE.experience
   .map(
     (item) => `
     <article class="exp-item">
@@ -55,9 +38,8 @@ expEl.innerHTML = PROFILE.experience
   )
   .join('');
 
-// Render Stack Table
-const stackEl = document.getElementById('stack-table');
-stackEl.innerHTML = PROFILE.stack
+// Stack
+document.getElementById('stack-table').innerHTML = PROFILE.stack
   .map(
     (row) => `
     <tr>
@@ -67,6 +49,54 @@ stackEl.innerHTML = PROFILE.stack
   `
   )
   .join('');
+
+// Blog / Field Notes
+const blogListEl = document.getElementById('blog-list');
+const blogReaderEl = document.getElementById('blog-reader');
+
+function openPost(index) {
+  const post = PROFILE.blog[index];
+  if (!post) return;
+
+  blogListEl.querySelectorAll('.blog-entry').forEach((el, i) => {
+    el.classList.toggle('active', i === index);
+  });
+
+  blogReaderEl.classList.remove('hidden');
+  blogReaderEl.innerHTML = `
+    <div class="blog-reader-head">
+      <div>
+        <div class="mono sm muted">${post.date}</div>
+        <h3>${post.title}</h3>
+      </div>
+      <button type="button" class="close-note mono" id="close-post-btn">tutup</button>
+    </div>
+    ${post.paragraphs.map((p) => `<p>${p}</p>`).join('')}
+  `;
+
+  document.getElementById('close-post-btn').addEventListener('click', () => {
+    blogReaderEl.classList.add('hidden');
+    blogListEl.querySelectorAll('.blog-entry').forEach((el) => el.classList.remove('active'));
+  });
+}
+
+blogListEl.innerHTML = PROFILE.blog
+  .map(
+    (post, idx) => `
+    <button type="button" class="blog-entry" data-post-idx="${idx}">
+      <span class="blog-date mono">${post.date}</span>
+      <span class="blog-title">${post.title}</span>
+      <span class="blog-open mono">[baca]</span>
+    </button>
+  `
+  )
+  .join('');
+
+blogListEl.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-post-idx]');
+  if (!btn) return;
+  openPost(Number(btn.dataset.postIdx));
+});
 
 // Mini Query Shell
 const shellOut = document.getElementById('shell-out');
@@ -89,19 +119,16 @@ shellForm.addEventListener('submit', (e) => {
   logShell(`$ ${cmd}`);
 
   if (cmd === 'help') {
-    logShell('commands: whoami, photo, exp, stack, contact, clear');
+    logShell('commands: whoami, exp, stack, blog, clear');
   } else if (cmd === 'whoami') {
     logShell(`${PROFILE.name} — ${PROFILE.role}`);
-  } else if (cmd.startsWith('photo')) {
-    const idx = cmd.includes('2') ? 1 : 0;
-    selectPhoto(idx);
-    logShell(`switched figure to ${PROFILE.photos[idx].label}`);
   } else if (cmd === 'exp') {
     PROFILE.experience.forEach((x) => logShell(`[${x.period}] ${x.role} @ ${x.org}`));
   } else if (cmd === 'stack') {
     PROFILE.stack.forEach((s) => logShell(`${s.category}: ${s.items}`));
-  } else if (cmd === 'contact') {
-    logShell(`email: ${PROFILE.contact.email} | github: ${PROFILE.contact.github}`);
+  } else if (cmd === 'blog') {
+    PROFILE.blog.forEach((b, i) => logShell(`[${i + 1}] ${b.date} — ${b.title}`));
+    openPost(0);
   } else if (cmd === 'clear') {
     shellOut.innerHTML = '';
   } else {
